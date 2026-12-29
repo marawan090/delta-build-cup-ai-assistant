@@ -11,6 +11,33 @@ verified public data about the event, served to the model through this app's own
 **MCP server** (Streamable HTTP). This site never sees visitor credentials and holds
 no AI API keys.
 
+**Live staging:** <https://delta-build-cup-ai-assistant.pages.dev> ·
+**Repository:** <https://github.com/marawan090/delta-build-cup-ai-assistant>
+
+## Live verification (2026-12-29)
+
+Verified end-to-end on the deployed staging site (Git-integrated Cloudflare
+Pages, deployment `25f39d0c`):
+
+- **Wallet connection:** Connect → TensorPass → Google sign-in → Authorize
+  AI Wallet → "Connected — Provider: TensorPass · Model: quick". No payment.
+- **Streaming + MCP (English):** a team-eligibility question streamed
+  progressively with tool activity "Checked: check_eligibility"; correct
+  answer (maximum team size 4).
+- **Streaming + MCP (Arabic, RTL):** an Arabic timeline question streamed
+  with tool activity `get_timeline`; correctly hedged answer (announced
+  window not final, registration not open).
+- **MCP endpoint:** `POST /api/mcp` `tools/list` returns the five tools;
+  `check_eligibility` with team size 6 returns `not_eligible_as_described`.
+- **Site key:** public key bound to `delta-build-cup-ai-assistant.pages.dev`,
+  also served at `/.well-known/tensorpass-site.txt`. TensorPass Explore
+  listing is excluded for `pages.dev` shared hosts (an own domain would be
+  needed for listing; chat works regardless).
+- **Tests:** 57/57 app tests pass; lint, typecheck, and build clean.
+  `npm audit --audit-level=high` could not complete in the build
+  environment (registry policy returned 403 for the audit endpoint), so no
+  clean-audit claim is made.
+
 > **Data honesty is the core feature.** Every fact carries a status —
 > `confirmed` or `unconfirmed` — plus its source URL. The announced window
 > "15 March – 3 April 2027" is displayed on the official site under "Coming Soon"
@@ -283,8 +310,8 @@ curl -sI https://delta-build-cup-ai-assistant.pages.dev/callback.html | head -1
 
 ## Screenshots
 
-Captured locally (Playwright, headless Chromium) in the honest setup state —
-no site key configured, so wallet/chat are disabled and nothing is simulated.
+Captured locally (Playwright, headless Chromium) before the site key was
+configured; the live staging site above has wallet/chat enabled and verified.
 
 ![Desktop English](docs/screenshots/desktop-en.png)
 ![Desktop Arabic (RTL)](docs/screenshots/desktop-ar.png)
@@ -301,11 +328,10 @@ no site key configured, so wallet/chat are disabled and nothing is simulated.
   events such as DeltaBuild India / Delta Cup Thailand are different events and
   are explicitly excluded). Re-verify the site before any demo: registration,
   schedule, and venue are exactly the things likely to change.
-- **Live wallet/AI verification needs the site owner's site key + a wallet/account
-  login.** Until then, the integration is verified by typechecking against the
-  published SDK 0.1.30, by protocol-level MCP tests with a real MCP client, and by
-  component tests with the SDK mocked **at the SDK boundary only** (labelled in
-  `src/App.test.tsx`). No wallet or AI success is simulated anywhere in the app.
+- Live wallet/AI verification was completed on staging on 2026-12-29 (see
+  "Live verification" above). Component tests still mock the SDK **at the SDK
+  boundary only** (labelled in `src/App.test.tsx`); no wallet or AI success is
+  simulated anywhere in the app.
 - The production bundle is large (~925 kB minified main chunk, plus the SDK's PDF
   worker) because AI Connect ships attachment/PDF support; Vite warns about chunk
   size. Acceptable for a demo; code-splitting the chat route is the obvious next step.
