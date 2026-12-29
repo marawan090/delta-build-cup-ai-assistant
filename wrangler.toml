@@ -1,0 +1,11 @@
+# Cloudflare Pages deployment: ONE deploy serves the static app (dist/)
+# and the same-origin MCP endpoint (functions/api/mcp.ts -> POST /api/mcp).
+# Deploy from the repo root so Wrangler picks up functions/:
+#   npm run build && npx wrangler pages deploy dist
+# Set VITE_AICONNECT_SITE_KEY in the Pages project environment BEFORE
+# building — Vite inlines it at build time. The site key is public and
+# domain-bound (see README "Deployment"): it must match the production
+# domain (delta-build-cup-ai-assistant.pages.dev) or be regenerated.
+name = "delta-build-cup-ai-assistant"
+compatibility_date = "2026-12-29"
+pages_build_output_dir = "dist"

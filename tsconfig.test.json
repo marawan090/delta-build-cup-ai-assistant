@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "node",
+      "vitest/globals"
+    ],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ]
+  },
+  "exclude": [],
+  "extends": "./tsconfig.server.json",
+  "include": [
+    "mcp-server",
+    "shared",
+    "functions"
+  ]
+}
